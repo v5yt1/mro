@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى مروتي | 3 ديسمبر — هدية من القلب</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #07030f;
+      --bg-mid: #130724;
+      --accent-rose: #ff4d8d;
+      --accent-gold: #ffd166;
+      --accent-violet: #9d4edd;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 15%, #230b3c 0%, #0d051a 45%, #05020a 100%);
+      color: #f8f4ff;
+      font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 22px rgba(255, 77, 141, 0.55), 0 0 44px rgba(157, 78, 221, 0.35);
+    }
+
+    .gold-text {
+      background: linear-gradient(90deg, #ffe29a, #ff7eb3, #ffd166);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.08); opacity: 0; }
+      100% { transform: scale(1.08); opacity: 0; }
+    }
+
+    .pulse-ring::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 77, 141, 0.65);
+      animation: pulseRing 2.2s infinite;
+      pointer-events: none;
+    }
+
+    .hoodie-glow {
+      filter: drop-shadow(0 0 26px rgba(255, 105, 180, 0.55));
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+
+    .hoodie-warm {
+      filter: drop-shadow(0 0 42px rgba(255, 209, 102, 0.85));
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white">
+  <canvas id="starfield"></canvas>
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#090414]/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">❤️</span>
+        <span class="text-sm font-bold tracking-wide text-pink-200 sm:text-base">3 ديسمبر • إلى مروتي</span>
+      </div>
+      <nav class="hidden items-center gap-4 text-xs font-medium text-purple-100/80 sm:flex sm:text-sm">
+        <a href="#heart-section" class="transition hover:text-pink-400">قلب النقاط</a>
+        <a href="#eyes-section" class="transition hover:text-pink-400">العيون</a>
+        <a href="#hoodie-section" class="transition hover:text-pink-400">الهودي</a>
+        <a href="#letter-section" class="transition hover:text-pink-400">المعايدة</a>
+      </nav>
+      <button id="music-toggle" type="button" class="flex items-center gap-1.5 rounded-full border border-pink-400/40 bg-pink-500/15 px-3 py-1.5 text-xs font-semibold text-pink-100 transition hover:bg-pink-500/30">
+        <span id="music-icon">🎵</span>
+        <span id="music-label">تشغيل اللحن</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="relative z-10 mx-auto max-w-5xl space-y-12 px-4 py-8 sm:space-y-16 sm:py-12">
+
+    <!-- Hero / Opening Gift Banner -->
+    <section class="glass-card relative overflow-hidden rounded-3xl p-6 text-center sm:p-10">
+      <div class="mx-auto max-w-2xl space-y-5">
+        <div class="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 sm:text-sm">
+          <span>✨</span>
+          <span>الخميس 3 ديسمبر — يوم الهودي والحب</span>
+        </div>
+
+        <h1 class="glow-text text-3xl font-extrabold leading-tight sm:text-5xl">
+          إلى أغلى ناسي.. <span class="gold-text">مروتي</span> ❤️
+        </h1>
+
+        <p class="text-base leading-relaxed text-purple-100/90 sm:text-lg">
+          في <span class="font-bold text-pink-300">نهاية نوفمبر</span> وبداية <span class="font-bold text-amber-200">ديسمبر</span>،
+          واليوم <span class="font-bold text-pink-400">3 من ديسمبر</span>...
+          <br />
+          <span class="text-xl font-bold text-white sm:text-2xl">أنا أحبك بكل ما فيني</span>، وهالموقع كله مرسوم ومكتوب علمود عيونك.
+        </p>
+
+        <div class="pt-2">
+          <button id="open-gift-btn" type="button" class="pulse-ring relative inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-pink-500 via-rose-500 to-purple-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-pink-500/30 transition hover:scale-105 active:scale-95 sm:text-base">
+            <span>افتحي هديتك يا مروة</span>
+            <span>💝</span>
+          </button>
+        </div>
+        <p id="gift-status" class="min-h-[1.25rem] text-xs font-medium text-pink-200/80"></p>
+      </div>
+    </section>
+
+    <!-- Section 1: Dotted Colorful Particle Heart -->
+    <section id="heart-section" class="glass-card rounded-3xl p-5 sm:p-8">
+      <div class="mb-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">قلب النقاط المضيء لعيون مروتي ✨</h2>
+          <p class="mt-1 text-sm text-purple-200/80">حركي الماوس أو لمسي القلب وشوفي شلون النقاط الملونة تتراقص باسمك.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-palette="rainbow" class="palette-btn rounded-full border border-pink-400/50 bg-pink-500/25 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-pink-500/40">ملون</button>
+          <button type="button" data-palette="rose" class="palette-btn rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-pink-100 transition hover:bg-white/15">وردي وذهبي</button>
+          <button type="button" data-palette="fire" class="palette-btn rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-amber-100 transition hover:bg-white/15">ناري</button>
+          <button id="pulse-heart-btn" type="button" class="rounded-full bg-rose-500 px-3.5 py-1.5 text-xs font-bold text-white shadow transition hover:bg-rose-400 active:scale-95">أرسلي نبضة 💓</button>
+        </div>
+      </div>
+
+      <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#06020c]/90">
+        <canvas id="heart-canvas" class="block h-[340px] w-full cursor-pointer sm:h-[420px]"></canvas>
+        <div class="pointer-events-none absolute bottom-3 left-0 right-0 text-center">
+          <span class="rounded-full bg-black/50 px-4 py-1 text-xs font-semibold text-pink-200 backdrop-blur-sm sm:text-sm">
+            مروة... كل نقطة هنا تنبض بحبك ❤️
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Artistic Drawn Eyes -->
+    <section id="eyes-section" class="glass-card rounded-3xl p-5 sm:p-8">
+      <div class="mb-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">رسمة العيون 👀✨</h2>
+          <p class="mt-1 text-sm text-purple-200/80">عيون تراقبك بكل حب... حركي المؤشر وشوفي النظرة تتبعك.</p>
+        </div>
+        <button id="blink-eyes-btn" type="button" class="rounded-full border border-amber-300/40 bg-amber-400/15 px-4 py-2 text-xs font-bold text-amber-100 transition hover:bg-amber-400/30 active:scale-95">
+          غمزة حب ✨
+        </button>
+      </div>
+
+      <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0b0418] to-[#140726]">
+        <canvas id="eyes-canvas" class="block h-[260px] w-full cursor-pointer sm:h-[310px]"></canvas>
+        <p class="border-t border-white/10 bg-black/30 px-4 py-3 text-center text-sm font-medium text-pink-100/90">
+          "لو تدرين عيونك شكد تسوى عندي... بيها أمان الدنيا كلها يا مروتي."
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Drawn Hoodie / Sweater for 3 December -->
+    <section id="hoodie-section" class="glass-card rounded-3xl p-5 sm:p-8">
+      <div class="grid items-center gap-8 md:grid-cols-2">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 rounded-full border border-pink-400/30 bg-pink-500/10 px-3 py-1 text-xs font-semibold text-pink-200">
+            🧥 هدية 3 ديسمبر
+          </div>
+          <h2 class="text-2xl font-bold leading-snug text-white sm:text-3xl">
+            ما كدرت أهديلك هودي أو سويتر بسبب مسافاتنا...
+            <span class="gold-text block pt-1">بس رسمته إلك يا أغلى ناسي مروتي ❤️</span>
+          </h2>
+          <p class="text-sm leading-relaxed text-purple-100/85 sm:text-base">
+            تمنيت بهاليوم أكون قريب وألبّسك الهودي بيدي علمود يدفّيك، بس المسافات مجرد أرقام على الخريطة.
+            اختاري اللون اللي تحبينه، واضغطي على زر الحضن علمود يوصلك دفاه!
+          </p>
+
+          <div class="space-y-2 pt-2">
+            <p class="text-xs font-semibold text-purple-200/75">اختاري لون الهودي:</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-hoodie="#1f1b2e" data-hoodie-accent="#ff4d8d" class="hoodie-color-btn flex items-center gap-1.5 rounded-full border border-pink-400/60 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20">
+                <span class="h-3 w-3 rounded-full bg-[#1f1b2e] ring-1 ring-white/50"></span> أسود فخم
+              </button>
+              <button type="button" data-hoodie="#9d174d" data-hoodie-accent="#ffd166" class="hoodie-color-btn flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-pink-100 transition hover:bg-white/15">
+                <span class="h-3 w-3 rounded-full bg-[#9d174d] ring-1 ring-white/50"></span> وردي دافي
+              </button>
+              <button type="button" data-hoodie="#4c1d95" data-hoodie-accent="#f472b6" class="hoodie-color-btn flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-purple-100 transition hover:bg-white/15">
+                <span class="h-3 w-3 rounded-full bg-[#4c1d95] ring-1 ring-white/50"></span> بنفسجي ليلي
+              </button>
+              <button type="button" data-hoodie="#334155" data-hoodie-accent="#38bdf8" class="hoodie-color-btn flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-sky-100 transition hover:bg-white/15">
+                <span class="h-3 w-3 rounded-full bg-[#334155] ring-1 ring-white/50"></span> سماوي هادئ
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button id="wear-hoodie-btn" type="button" class="rounded-full bg-gradient-to-l from-amber-400 to-pink-500 px-5 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg transition hover:scale-105 active:scale-95 sm:text-sm">
+              البسي الهودي 🫂✨
+            </button>
+            <span id="hug-message" class="text-xs font-semibold text-amber-200"></span>
+          </div>
+        </div>
+
+        <!-- Custom Drawn SVG Hoodie -->
+        <div class="flex justify-center">
+          <div id="hoodie-wrapper" class="hoodie-glow float-slow relative flex w-full max-w-[300px] items-center justify-center rounded-3xl border border-white/10 bg-black/25 p-6">
+            <svg viewBox="0 0 300 320" class="h-auto w-full" aria-label="رسمة هودي لمروة">
+              <defs>
+                <linearGradient id="hoodieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop id="hoodie-stop-1" offset="0%" stop-color="#2c2543" />
+                  <stop id="hoodie-stop-2" offset="100%" stop-color="#141021" />
+                </linearGradient>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity="0.55" />
+                </filter>
+              </defs>
+
+              <!-- Hood back -->
+              <path d="M105,65 C105,25 195,25 195,65 L210,95 L90,95 Z" fill="url(#hoodieGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+              <!-- Hood inner opening -->
+              <path d="M118,68 C118,40 182,40 182,68 C182,82 165,92 150,92 C135,92 118,82 118,68 Z" fill="#090512" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+
+              <!-- Left Sleeve -->
+              <path d="M88,92 L35,175 C28,188 32,202 44,208 L64,216 L96,148 Z" fill="url(#hoodieGrad)" stroke="rgba(255,255,255,0.2)" stroke-width="2" filter="url(#softShadow)" />
+              <!-- Left Cuff -->
+              <path d="M38,195 L63,206 L58,218 L33,207 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+
+              <!-- Right Sleeve -->
+              <path d="M212,92 L265,175 C272,188 268,202 256,208 L236,216 L204,148 Z" fill="url(#hoodieGrad)" stroke="rgba(255,255,255,0.2)" stroke-width="2" filter="url(#softShadow)" />
+              <!-- Right Cuff -->
+              <path d="M262,195 L237,206 L242,218 L267,207 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+
+              <!-- Main Body -->
+              <path d="M88,92 L212,92 L222,268 C222,278 214,284 204,284 L96,284 C86,284 78,278 78,268 Z" fill="url(#hoodieGrad)" stroke="rgba(255,255,255,0.24)" stroke-width="2" filter="url(#softShadow)" />
+
+              <!-- Bottom Ribbing -->
+              <rect x="80" y="268" width="140" height="16" rx="6" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+
+              <!-- Kangaroo Pocket -->
+              <path d="M105,205 L195,205 L205,252 L95,252 Z" fill="rgba(0,0,0,0.22)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-linejoin="round" />
+
+              <!-- Drawstrings -->
+              <path d="M135,90 Q132,125 135,152" fill="none" stroke="#f8f4ff" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+              <path d="M165,90 Q168,125 165,152" fill="none" stroke="#f8f4ff" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+              <circle cx="135" cy="154" r="3.5" fill="#ffd166" />
+              <circle cx="165" cy="154" r="3.5" fill="#ffd166" />
+
+              <!-- Embroidered Heart & Name Badge -->
+              <g transform="translate(150, 152)">
+                <path id="hoodie-heart" d="M0,18 C-22,2 -26,-16 -12,-24 C-4,-28 0,-20 0,-14 C0,-20 4,-28 12,-24 C26,-16 22,2 0,18 Z" fill="#ff4d8d" />
+                <text x="0" y="-2" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">M</text>
+              </g>
+
+              <text x="150" y="190" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="bold" letter-spacing="1">3 DEC • مروتي</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Heartfelt Greeting & Love Notes -->
+    <section id="letter-section" class="glass-card rounded-3xl p-6 sm:p-10">
+      <div class="mx-auto max-w-3xl space-y-6 text-center">
+        <h2 class="glow-text text-2xl font-extrabold text-white sm:text-4xl">
+          معايدة من القلب إلى مروتي 💌
+        </h2>
+
+        <div class="rounded-2xl border border-pink-400/20 bg-black/25 p-5 text-right leading-loose text-purple-50/95 sm:p-7 sm:text-lg">
+          <p class="mb-4">
+            <span class="font-bold text-pink-300">يا أغلى ناسي مروة،</span><br />
+            خلص <span class="font-semibold text-amber-200">نوفمبر</span> وبدأ <span class="font-semibold text-amber-200">ديسمبر</span>، واليوم <span class="font-bold text-pink-400">3 من ديسمبر</span>...
+            وأنا كل يوم يمر أحبك أكثر من اللي قبله. يمكن المسافات منعتني أجي وأعطيك هودي أو سويتر تلبسينه وتدّفين بيه، بس صدكيني وجودك بحياتي هو الدفا الحقيقي اللي ما يخلص.
+          </p>
+          <p>
+            كل عام وأنتِ أجمل ما صار بحياتي، كل عام وأنتِ ضحكتي، وراحتي، ومكاني الآمن.
+            أحبك مو بس بتاريخ 3 ديسمبر... <span class="font-bold text-amber-200">أنا أحبك بكل أيام السنة، وبكل نبضة بقلبي ❤️</span>.
+          </p>
+        </div>
+
+        <!-- Interactive Love Notes Switcher -->
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <p class="text-xs font-semibold text-pink-300">رسائل سريعة إلك كل ما تشتاقين (<span id="note-counter">1 / 6</span>)</p>
+          <p id="love-note-text" class="mt-3 min-h-[3.5rem] text-base font-bold text-white sm:text-xl">
+            "أنتِ مو بس حبيبتي، أنتِ دنيتي كلها يا مروتي ❤️"
+          </p>
+          <div class="mt-4 flex flex-wrap justify-center gap-3">
+            <button id="next-note-btn" type="button" class="rounded-full border border-pink-400/50 bg-pink-500/20 px-5 py-2 text-xs font-bold text-white transition hover:bg-pink-500/35 active:scale-95 sm:text-sm">
+              رسالة ثانية 💌
+            </button>
+            <button id="celebrate-btn" type="button" class="rounded-full bg-gradient-to-l from-rose-500 to-amber-500 px-5 py-2 text-xs font-bold text-white shadow-lg transition hover:scale-105 active:scale-95 sm:text-sm">
+              احتفال لعيون مروة 🎆
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pb-6 text-center text-xs text-purple-200/60">
+      صُنع بكل حب خصيصاً إلى <span class="font-bold text-pink-300">مروة (مروتي)</span> • 3 ديسمبر 2026 ❤️
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // --- 1. Background Starfield ---
+      const starCanvas = document.getElementById('starfield');
+      const starCtx = starCanvas.getContext('2d');
+      let stars = [];
+
+      function initStars() {
+        starCanvas.width = window.innerWidth;
+        starCanvas.height = window.innerHeight;
+        const count = Math.min(140, Math.floor((starCanvas.width * starCanvas.height) / 11000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * starCanvas.width,
+          y: Math.random() * starCanvas.height,
+          r: Math.random() * 1.6 + 0.3,
+          alpha: Math.random(),
+          speed: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
+        }));
+      }
+
+      function animateStars() {
+        starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+        for (const s of stars) {
+          s.alpha += s.speed;
+          if (s.alpha <= 0.1 || s.alpha >= 1) s.speed *= -1;
+          starCtx.beginPath();
+          starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          starCtx.fillStyle = `rgba(255, 235, 250, ${Math.max(0.1, Math.min(1, s.alpha))})`;
+          starCtx.fill();
+        }
+        requestAnimationFrame(animateStars);
+      }
+
+      // --- 2. Dotted Colorful Particle Heart ---
+      const heartCanvas = document.getElementById('heart-canvas');
+      const hCtx = heartCanvas.getContext('2d');
+      let heartParticles = [];
+      let currentPalette = 'rainbow';
+      let heartPointer = { x: -9999, y: -9999, active: false };
+      let heartPulseBoost = 0;
+
+      const palettes = {
+        rainbow: ['#ff4d8d', '#ff758f', '#ffd166', '#06d6a0', '#4cc9f0', '#b5179e', '#f72585'],
+        rose: ['#ff4d8d', '#ff85a1', '#fbb1bd', '#ffd166', '#ffe5ec', '#c9184a'],
+        fire: ['#ff0a54', '#ff477e', '#ff7096', '#ff85a1', '#ffb703', '#fb8500']
+      };
+
+      function heartFormula(t) {
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        return { x, y };
+      }
+
+      function buildHeartParticles() {
+        const rect = heartCanvas.getBoundingClientRect();
+        heartCanvas.width = rect.width || 600;
+        heartCanvas.height = rect.height || 380;
+        const cx = heartCanvas.width / 2;
+        const cy = heartCanvas.height / 2 - 10;
+        const scale = Math.min(heartCanvas.width, heartCanvas.height) / 40;
+        const colors = palettes[currentPalette];
+
+        heartParticles = [];
+        const total = 1150;
+        for (let i = 0; i < total; i++) {
+          const t = Math.random() * Math.PI * 2;
+          const base = heartFormula(t);
+          const fillFactor = Math.pow(Math.random(), 0.42);
+          const jitterX = (Math.random() - 0.5) * 8;
+          const jitterY = (Math.random() - 0.5) * 8;
+          const tx = cx + base.x * scale * fillFactor + jitterX;
+          const ty = cy + base.y * scale * fillFactor + jitterY;
+
+          heartParticles.push({
+            x: cx + (Math.random() - 0.5) * 200,
+            y: cy + (Math.random() - 0.5) * 200,
+            ox: tx,
+            oy: ty,
+            vx: 0,
+            vy: 0,
+            size: Math.random() * 2.4 + 1.2,
+            color: colors[i % colors.length],
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      let heartTime = 0;
+      function animateHeart() {
+        heartTime += 0.04;
+        if (heartPulseBoost > 0) heartPulseBoost *= 0.92;
+
+        hCtx.fillStyle = 'rgba(6, 2, 12, 0.24)';
+        hCtx.fillRect(0, 0, heartCanvas.width, heartCanvas.height);
+
+        const cx = heartCanvas.width / 2;
+        const cy = heartCanvas.height / 2 - 10;
+        const beat = 1 + Math.sin(heartTime * 1.8) * 0.035 + heartPulseBoost * 0.14;
+
+        for (const p of heartParticles) {
+          const targetX = cx + (p.ox - cx) * beat;
+          const targetY = cy + (p.oy - cy) * beat;
+
+          if (heartPointer.active) {
+            const dx = p.x - heartPointer.x;
+            const dy = p.y - heartPointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 85 && dist > 0) {
+              const force = (85 - dist) / 85;
+              p.vx += (dx / dist) * force * 4.2;
+              p.vy += (dy / dist) * force * 4.2;
+            }
+          }
+
+          p.vx += (targetX - p.x) * 0.085;
+          p.vy += (targetY - p.y) * 0.085;
+          p.vx *= 0.82;
+          p.vy *= 0.82;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          const twinkle = 0.7 + 0.3 * Math.sin(heartTime * 2 + p.phase);
+          hCtx.globalAlpha = twinkle;
+          hCtx.fillStyle = p.color;
+          hCtx.beginPath();
+          hCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          hCtx.fill();
+        }
+        hCtx.globalAlpha = 1;
+        requestAnimationFrame(animateHeart);
+      }
+
+      // --- 3. Artistic Animated Eyes ---
+      const eyesCanvas = document.getElementById('eyes-canvas');
+      const eCtx = eyesCanvas.getContext('2d');
+      let eyeTarget = { x: 0, y: 0 };
+      let eyeCurrent = { x: 0, y: 0 };
+      let blinkProgress = 0;
+      let isBlinking = false;
+      let blinkDir = 1;
+      let floatingHearts = [];
+
+      function resizeEyes() {
+        const rect = eyesCanvas.getBoundingClientRect();
+        eyesCanvas.width = rect.width || 600;
+        eyesCanvas.height = rect.height || 280;
+      }
+
+      function triggerBlink(spawnHearts) {
+        if (!isBlinking) {
+          isBlinking = true;
+          blinkDir = 1;
+        }
+        if (spawnHearts) {
+          const w = eyesCanvas.width;
+          const h = eyesCanvas.height;
+          for (let i = 0; i < 10; i++) {
+            floatingHearts.push({
+              x: w / 2 + (Math.random() - 0.5) * 200,
+              y: h / 2 + (Math.random() - 0.5) * 30,
+              vy: -(Math.random() * 1.8 + 1.2),
+              vx: (Math.random() - 0.5) * 1.2,
+              size: Math.random() * 10 + 10,
+              alpha: 1
+            });
+          }
+        }
+      }
+
+      function drawSingleEye(cx, cy, rx, ry, lookX, lookY, blink) {
+        eCtx.save();
+
+        const glow = eCtx.createRadialGradient(cx, cy, rx * 0.2, cx, cy, rx * 1.5);
+        glow.addColorStop(0, 'rgba(255, 110, 175, 0.22)');
+        glow.addColorStop(1, 'rgba(255, 110, 175, 0)');
+        eCtx.fillStyle = glow;
+        eCtx.beginPath();
+        eCtx.arc(cx, cy, rx * 1.5, 0, Math.PI * 2);
+        eCtx.fill();
+
+        const openFactor = Math.max(0.05, 1 - blink);
+        const curRy = ry * openFactor;
+
+        eCtx.beginPath();
+        eCtx.moveTo(cx - rx, cy);
+        eCtx.quadraticCurveTo(cx, cy - curRy * 1.35, cx + rx, cy);
+        eCtx.quadraticCurveTo(cx, cy + curRy * 1.2, cx - rx, cy);
+        eCtx.closePath();
+
+        const scleraGrad = eCtx.createRadialGradient(cx, cy, 4, cx, cy, rx);
+        scleraGrad.addColorStop(0, '#fff9fc');
+        scleraGrad.addColorStop(0.75, '#f2e6f5');
+        scleraGrad.addColorStop(1, '#c8b2d6');
+        eCtx.fillStyle = scleraGrad;
+        eCtx.fill();
+
+        eCtx.save();
+        eCtx.clip();
+
+        const irisX = cx + lookX * (rx * 0.25);
+        const irisY = cy + lookY * (ry * 0.22);
+        const irisR = ry * 0.62;
+
+        const irisGrad = eCtx.createRadialGradient(irisX, irisY, 2, irisX, irisY, irisR);
+        irisGrad.addColorStop(0, '#1a0a1e');
+        irisGrad.addColorStop(0.32, '#5c3317');
+        irisGrad.addColorStop(0.68, '#b56e2d');
+        irisGrad.addColorStop(0.92, '#4a2511');
+        irisGrad.addColorStop(1, '#1e0b16');
+
+        eCtx.beginPath();
+        eCtx.arc(irisX, irisY, irisR, 0, Math.PI * 2);
+        eCtx.fillStyle = irisGrad;
+        eCtx.fill();
+
+        eCtx.strokeStyle = 'rgba(255, 215, 130, 0.35)';
+        eCtx.lineWidth = 1;
+        for (let a = 0; a < Math.PI * 2; a += Math.PI / 10) {
+          eCtx.beginPath();
+          eCtx.moveTo(irisX + Math.cos(a) * (irisR * 0.38), irisY + Math.sin(a) * (irisR * 0.38));
+          eCtx.lineTo(irisX + Math.cos(a) * (irisR * 0.85), irisY + Math.sin(a) * (irisR * 0.85));
+          eCtx.stroke();
+        }
+
+        eCtx.beginPath();
+        eCtx.arc(irisX, irisY, irisR * 0.44, 0, Math.PI * 2);
+        eCtx.fillStyle = '#09030e';
+        eCtx.fill();
+
+        eCtx.beginPath();
+        eCtx.arc(irisX - irisR * 0.28, irisY - irisR * 0.28, irisR * 0.2, 0, Math.PI * 2);
+        eCtx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+        eCtx.fill();
+
+        eCtx.beginPath();
+        eCtx.arc(irisX + irisR * 0.25, irisY + irisR * 0.25, irisR * 0.09, 0, Math.PI * 2);
+        eCtx.fillStyle = 'rgba(255, 215, 240, 0.85)';
+        eCtx.fill();
+
+        eCtx.restore();
+
+        eCtx.strokeStyle = '#ff99c8';
+        eCtx.lineWidth = 2.2;
+        eCtx.beginPath();
+        eCtx.moveTo(cx - rx, cy);
+        eCtx.quadraticCurveTo(cx, cy - curRy * 1.35, cx + rx, cy);
+        eCtx.stroke();
+
+        if (openFactor > 0.25) {
+          eCtx.strokeStyle = 'rgba(255, 185, 220, 0.85)';
+          eCtx.lineWidth = 1.6;
+          for (let i = -4; i <= 4; i++) {
+            const t = i / 5;
+            const lx = cx + t * rx * 0.85;
+            const ly = cy - curRy * 0.68 * (1 - t * t);
+            eCtx.beginPath();
+            eCtx.moveTo(lx, ly);
+            eCtx.quadraticCurveTo(lx + t * 8, ly - 10 * openFactor, lx + t * 14, ly - 15 * openFactor);
+            eCtx.stroke();
+          }
+        }
+
+        eCtx.strokeStyle = 'rgba(255, 200, 230, 0.65)';
+        eCtx.lineWidth = 2.5;
+        eCtx.lineCap = 'round';
+        eCtx.beginPath();
+        eCtx.moveTo(cx - rx * 0.85, cy - ry * 1.15);
+        eCtx.quadraticCurveTo(cx, cy - ry * 1.65, cx + rx * 0.85, cy - ry * 1.1);
+        eCtx.stroke();
+
+        eCtx.restore();
+      }
+
+      function animateEyes() {
+        eCtx.clearRect(0, 0, eyesCanvas.width, eyesCanvas.height);
+
+        eyeCurrent.x += (eyeTarget.x - eyeCurrent.x) * 0.08;
+        eyeCurrent.y += (eyeTarget.y - eyeCurrent.y) * 0.08;
+
+        if (isBlinking) {
+          blinkProgress += 0.14 * blinkDir;
+          if (blinkProgress >= 1) {
+            blinkProgress = 1;
+            blinkDir = -1;
+          } else if (blinkProgress <= 0) {
+            blinkProgress = 0;
+            isBlinking = false;
+          }
+        }
+
+        const w = eyesCanvas.width;
+        const h = eyesCanvas.height;
+        const rx = Math.min(72, w * 0.16);
+        const ry = rx * 0.56;
+        const gap = rx * 1.35;
+
+        drawSingleEye(w / 2 - gap, h / 2 + 8, rx, ry, eyeCurrent.x, eyeCurrent.y, blinkProgress);
+        drawSingleEye(w / 2 + gap, h / 2 + 8, rx, ry, eyeCurrent.x, eyeCurrent.y, blinkProgress);
+
+        for (let i = floatingHearts.length - 1; i >= 0; i--) {
+          const fh = floatingHearts[i];
+          fh.x += fh.vx;
+          fh.y += fh.vy;
+          fh.alpha -= 0.015;
+          if (fh.alpha <= 0) {
+            floatingHearts.splice(i, 1);
+            continue;
+          }
+          eCtx.save();
+          eCtx.globalAlpha = fh.alpha;
+          eCtx.font = `${fh.size}px sans-serif`;
+          eCtx.fillText('💖', fh.x, fh.y);
+          eCtx.restore();
+        }
+
+        requestAnimationFrame(animateEyes);
+      }
+
+      setInterval(() => {
+        if (!isBlinking) triggerBlink(false);
+      }, 4200);
+
+      // --- 4. Web Audio Romantic Melody ---
+      let audioCtx = null;
+      let musicPlaying = false;
+      let musicTimer = null;
+      const notes = [523.25, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 587.33];
+      let noteIndex = 0;
+
+      function playTone(freq, duration = 0.45) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      function toggleMusic() {
+        const icon = document.getElementById('music-icon');
+        const label = document.getElementById('music-label');
+        if (musicPlaying) {
+          clearInterval(musicTimer);
+          musicPlaying = false;
+          icon.textContent = '🎵';
+          label.textContent = 'تشغيل اللحن';
+        } else {
+          musicPlaying = true;
+          icon.textContent = '🎶';
+          label.textContent = 'إيقاف اللحن';
+          playTone(notes[noteIndex % notes.length]);
+          noteIndex++;
+          musicTimer = setInterval(() => {
+            playTone(notes[noteIndex % notes.length]);
+            noteIndex++;
+          }, 550);
+        }
+      }
+
+      // --- 5. Interactive Controls & Events ---
+      function burstConfetti() {
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 85,
+            spread: 75,
+            origin: { y: 0.65 },
+            colors: ['#ff4d8d', '#ffd166', '#9d4edd', '#ffffff']
+          });
+        }
+      }
+
+      document.getElementById('music-toggle').addEventListener('click', toggleMusic);
+
+      document.getElementById('open-gift-btn').addEventListener('click', () => {
+        burstConfetti();
+        playTone(659.25, 0.5);
+        setTimeout(() => playTone(783.99, 0.6), 160);
+        document.getElementById('gift-status').textContent = 'كل عام وأنتِ حبيبتي ونبض قلبي يا مروتي ✨❤️';
+        document.getElementById('heart-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      document.querySelectorAll('.palette-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentPalette = btn.getAttribute('data-palette');
+          const colors = palettes[currentPalette];
+          heartParticles.forEach((p, idx) => {
+            p.color = colors[idx % colors.length];
+          });
+          document.querySelectorAll('.palette-btn').forEach((b) => {
+            b.classList.remove('bg-pink-500/25', 'border-pink-400/50');
+            b.classList.add('bg-white/5', 'border-white/15');
+          });
+          btn.classList.remove('bg-white/5', 'border-white/15');
+          btn.classList.add('bg-pink-500/25', 'border-pink-400/50');
+        });
+      });
+
+      document.getElementById('pulse-heart-btn').addEventListener('click', () => {
+        heartPulseBoost = 1.6;
+        playTone(523.25, 0.4);
+        burstConfetti();
+      });
+
+      function updateHeartPointer(clientX, clientY) {
+        const rect = heartCanvas.getBoundingClientRect();
+        heartPointer.x = clientX - rect.left;
+        heartPointer.y = clientY - rect.top;
+        heartPointer.active = true;
+      }
+
+      heartCanvas.addEventListener('mousemove', (e) => updateHeartPointer(e.clientX, e.clientY));
+      heartCanvas.addEventListener('mouseleave', () => { heartPointer.active = false; });
+      heartCanvas.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) updateHeartPointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      heartCanvas.addEventListener('touchend', () => { heartPointer.active = false; });
+
+      document.getElementById('blink-eyes-btn').addEventListener('click', () => {
+        triggerBlink(true);
+        playTone(880, 0.35);
+      });
+
+      eyesCanvas.addEventListener('click', () => triggerBlink(true));
+      window.addEventListener('mousemove', (e) => {
+        const rect = eyesCanvas.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        eyeTarget.x = Math.max(-1, Math.min(1, (e.clientX - cx) / 260));
+        eyeTarget.y = Math.max(-1, Math.min(1, (e.clientY - cy) / 200));
+      });
+
+      document.querySelectorAll('.hoodie-color-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mainColor = btn.getAttribute('data-hoodie');
+          const accentColor = btn.getAttribute('data-hoodie-accent');
+          document.getElementById('hoodie-stop-1').setAttribute('stop-color', mainColor);
+          document.getElementById('hoodie-stop-2').setAttribute('stop-color', '#0a0714');
+          document.getElementById('hoodie-heart').setAttribute('fill', accentColor);
+          document.querySelectorAll('.hoodie-color-btn').forEach((b) => b.classList.remove('border-pink-400/60', 'bg-white/10'));
+          btn.classList.add('border-pink-400/60', 'bg-white/10');
+        });
+      });
+
+      let hugCount = 0;
+      document.getElementById('wear-hoodie-btn').addEventListener('click', () => {
+        hugCount++;
+        const wrapper = document.getElementById('hoodie-wrapper');
+        wrapper.classList.add('hoodie-warm');
+        setTimeout(() => wrapper.classList.remove('hoodie-warm'), 1600);
+        document.getElementById('hug-message').textContent = `وصلتك دفا الحضن رقم ${hugCount} 🫂❤️`;
+        playTone(783.99, 0.45);
+        burstConfetti();
+      });
+
+      const loveNotes = [
+        '"أنتِ مو بس حبيبتي، أنتِ دنيتي كلها يا مروتي ❤️"',
+        '"نهاية نوفمبر وبداية ديسمبر حلوين بس لأنك موجودة بحياتي ✨"',
+        '"المسافات ما تكدر تبعد قلبي عن قلبك ولا ثانية واحدة 🫂"',
+        '"بـ 3 ديسمبر أگولك: هودي الدنيا كله ما يدفي مثل وجودك بحياتي 🧥💖"',
+        '"عيونك هي المكان الوحيد اللي أضيع بيه وأنا فرحان 👀✨"',
+        '"مروة... وعد أبقى أحبك وأسعدك طول العمر 💍❤️"'
+      ];
+      let currentNote = 0;
+
+      document.getElementById('next-note-btn').addEventListener('click', () => {
+        currentNote = (currentNote + 1) % loveNotes.length;
+        document.getElementById('love-note-text').textContent = loveNotes[currentNote];
+        document.getElementById('note-counter').textContent = `${currentNote + 1} / ${loveNotes.length}`;
+        playTone(659.25, 0.35);
+      });
+
+      document.getElementById('celebrate-btn').addEventListener('click', () => {
+        burstConfetti();
+        setTimeout(burstConfetti, 280);
+        playTone(523.25, 0.35);
+        setTimeout(() => playTone(659.25, 0.35), 140);
+        setTimeout(() => playTone(783.99, 0.5), 280);
+      });
+
+      window.addEventListener('resize', () => {
+        initStars();
+        buildHeartParticles();
+        resizeEyes();
+      });
+
+      window.onload = () => {
+        initStars();
+        animateStars();
+        buildHeartParticles();
+        animateHeart();
+        resizeEyes();
+        animateEyes();
+      };
+    })();
+  </script>
+</body>
+</html>
